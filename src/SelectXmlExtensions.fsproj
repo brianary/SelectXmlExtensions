@@ -27,7 +27,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PSModulePath Include="$(PSModulePath)" Exclude="C:\Program Files\**;C:\Windows\**;C:\ProgramData\chocolatey\**" />
+    <PSModulePath Include="$(PSModulePath)"
+      Exclude="C:\Program Files\**;C:\Windows\**;C:\ProgramData\chocolatey\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FilesToDelete Include="$(PublishDir)*.deps.json" />
+    <FilesToDelete Include="$(PublishDir)*.pdb" />
   </ItemGroup>
 
 </Project>
