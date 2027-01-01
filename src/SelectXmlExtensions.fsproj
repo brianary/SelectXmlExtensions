@@ -27,13 +27,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PSModulePath Include="$(PSModulePath)"
-      Exclude="C:\Program Files\**;C:\Windows\**;C:\ProgramData\chocolatey\**" />
+    <PSModulePath Include="$(PSModulePath)" Exclude="C:\Program Files\**;C:\Windows\**;C:\ProgramData\chocolatey\**" />
   </ItemGroup>
 
-  <ItemGroup>
-    <FilesToDelete Include="$(PublishDir)*.deps.json" />
-    <FilesToDelete Include="$(PublishDir)*.pdb" />
-  </ItemGroup>
+  <Target Name="Package" AfterTargets="Publish" Condition=" '$(Configuration)' == 'Release' ">
+    <ItemGroup>
+      <FilesToDelete Include="$(PublishDir)*.deps.json" />
+      <FilesToDelete Include="$(PublishDir)*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(FilesToDelete)" />
+  </Target>
 
 </Project>
